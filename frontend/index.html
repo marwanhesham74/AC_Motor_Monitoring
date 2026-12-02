@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Industrial motor telemetry, protection events and operational reports">
+  <title>Smart Motor Monitoring &amp; Protection</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./charts.js"></script>
+  <script defer src="./dashboard.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview"><span id="brand-icon" class="brand-icon"></span><span>Motor Monitor<small>Monitoring &amp; Protection</small></span></a>
+      <nav aria-label="Dashboard sections" id="nav"></nav>
+      <div class="sidebar-footer">
+        <span class="status-dot" id="sidebar-dot"></span>
+        <div><strong id="device-id">Waiting for device</strong><small id="sidebar-state">Connecting</small></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button id="navigation" class="button mobile-nav" type="button" aria-label="Toggle navigation"></button>
+        <div class="breadcrumb"><span>Motor Monitor</span><span aria-hidden="true">/</span><strong id="breadcrumb">Overview</strong></div>
+        <div class="top-controls">
+          <span class="pill" id="mqtt-status">MQTT connecting</span>
+          <button class="icon-button" aria-label="Faults and alerts" id="alarm-shortcut"></button>
+          <button class="button" type="button" id="operator">Operator sign in</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"></main>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="login">
+    <form id="login-form">
+      <h2>Operator sign in</h2>
+      <p>Enter your operator token.</p>
+      <label>Operator token<input id="token" autocomplete="current-password" type="password" required></label>
+      <p id="login-error" role="alert"></p>
+      <div class="actions"><button class="button" id="cancel-login" type="button">Cancel</button><button class="button primary">Sign in</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
